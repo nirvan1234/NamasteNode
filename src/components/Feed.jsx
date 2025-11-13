@@ -3,22 +3,23 @@ import React, { useEffect , useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { addFeed } from '../utils/feedSlice'
 import UserCard from './userCard'
+import { BASE_URL } from '../utils/Constants'
 
 const Feed = () => {
     const dispatch = useDispatch()
     const feed = useSelector(store => store.feed);
  
 
-    
-   
-
     const feedUser = async () =>{
        if(feed) return;
-      const result = await axios.get("http://localhost:4000/feed",{withCredentials: true});
+       try{
+        const result = await axios.get(BASE_URL+ "/feed",{withCredentials: true});
+        dispatch(addFeed(result.data))
+        console.log(result.data);
+       }catch(error){
+        console.log(error);
+       }
       
-      dispatch(addFeed(result.data))
-
-      console.log(result.data);
     }
 
     useEffect(() =>{

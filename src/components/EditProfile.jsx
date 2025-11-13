@@ -1,21 +1,19 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router';
+import { useState } from 'react'
 import UserCard from './userCard';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { addUser } from '../utils/userSlice';
 import axios from 'axios';
 
-const EditProfile = ({ user }) => {
+const EditProfile = (user) => {
 
-
-    const [name, setName] = useState(user.name);
-    const [email, setEmail] = useState(user.email);
-    const navigate = useNavigate();
+    const [name, setName] = useState(user.user.name);
+    const [email, setEmail] = useState(user.user.email);
     const [error, setError] = useState("")
     const [showToast, setShowtoast] = useState(false)
     const dispatch = useDispatch()
 
     const handleSaveProfile = async () => {
+        setError("")
         try {
             const res = await axios.patch("http://localhost:4000/profile/edit", {
                 name,
@@ -24,8 +22,8 @@ const EditProfile = ({ user }) => {
 
             dispatch(addUser(res?.data?.data))
             setShowtoast(true)
-            setTimeout(()=>{
-              setShowtoast(false)
+            setTimeout(() => {
+                setShowtoast(false)
             }, 3000)
 
         } catch (error) {
@@ -74,13 +72,13 @@ const EditProfile = ({ user }) => {
                 </div>
             </div>
             {user && <UserCard user={{ name, email }} />}
-           {showToast && (
-            <div className="toast toast-top toast-center">
-            <div className="alert alert-success">
-                <span>Profile Saved successfully.</span>
-            </div>
-        </div>
-           )} 
+            {showToast && (
+                <div className="toast toast-top toast-center">
+                    <div className="alert alert-success">
+                        <span>Profile Saved successfully.</span>
+                    </div>
+                </div>
+            )}
 
         </div>
     )

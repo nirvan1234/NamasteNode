@@ -1,18 +1,19 @@
-import React , {useEffect, useState} from 'react'
+import  {useEffect} from 'react'
 import NavBar from './NavBar'
 import { Outlet, useNavigate } from 'react-router'
 import Footer from './Footer'
 import { useDispatch, useSelector } from 'react-redux'
 import { BASE_URL } from '../utils/Constants'
 import axios from 'axios'
+import { addUser } from '../utils/userSlice'
 
 const Body = () => {
-  const [data, setData] = useState(null);
   const navigate = useNavigate();
 
   const dispatch = useDispatch()
 
   const user = useSelector(store => store.user)
+
 
   // const userID = user?.user?._id
 
@@ -27,11 +28,11 @@ const Body = () => {
   // }
 
   const fetchUser = async () =>{
+    if(user) return;
    try {
     const items =localStorage.getItem('authToken');
     console.log('items', items);
-     const res = await axios.get(`http://localhost:4000/profile/view`,{withCredentials: true});
-     
+     const res = await axios.get(`${BASE_URL}/profile/view`,{withCredentials: true});
     //  setUsers(data);
      console.log('data', res.data);
      dispatch(addUser(res.data));
@@ -44,10 +45,7 @@ const Body = () => {
     }
 
   useEffect(() =>{
-    if(!user){
       fetchUser();
-    }
-   
   },[])
 
 

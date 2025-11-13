@@ -38,13 +38,23 @@ const Connections = () => {
         <div className='text-center my-10'>
             {connectionData?.map((item) => {
                 return (
-                <div className='m-4 p-4 flex rounded-lg bg-base-200'>
-                    <div><img alt='photo'  className='w-20 h-20 ' src={imageUrl} /></div>
-                    <div className='mx-5 justify-center'>
-                        <h1 className='font-bold'>{item.fromUserId.name}</h1>
-                        <h1>{item.fromUserId.email}</h1>
+                    <div key={item._id} className="card card-side bg-base-100 shadow-sm">
+                        <figure>
+                            <img
+                                src="https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
+                                alt="Movie" />
+                        </figure>
+                        <div className="card-body">
+                            <h2 className="card-title">{item.fromUserId.name}</h2>
+                            <p> I am {item.fromUserId.name} and my email is {item.fromUserId.email}. I am working as a Software Engineer from past 5 years in India.
+                                I am a quick learner and I am always looking for new challenges.
+                            </p>
+                            <div className="card-actions justify-center">
+                                <button className="btn btn-primary">Chat</button>
+                            </div>
                         </div>
-                </div>)
+                    </div>
+                )
             }
             )
             }
