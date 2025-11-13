@@ -1,31 +1,34 @@
-import React, { useState } from 'react'
+import  { useState } from 'react'
 import axios from "axios";
 import { useDispatch } from 'react-redux';
 import { addUser } from '../utils/userSlice';
 import { useNavigate } from 'react-router';
+import { BASE_URL } from '../utils/Constants';
 
 
 
 const Login = () => {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setEmail] = useState("nirppan@gmail.com");
+    const [password, setPassword] = useState("Nirvan@1995");
     const [name, setName] = useState("")
     const [isLogin,setIsLogin] = useState(true);
     const navigate = useNavigate();
     const [error , setError] = useState("")
+    const [showToast, setShowToast] = useState(false)
+    const [toastMessage, setToastMessage] = useState("")
 
 
     const dispatch = useDispatch();
     const handleLogin = async () =>{
      try {
-        const res = await axios.post("http://localhost:4000/login",{
+        const res = await axios.post(BASE_URL + "/login",{
          email,
          password
         },
         {withCredentials: true})
-
+        console.log("login response", res.data);
         // const json = await res.json();
-        dispatch(addUser(res.data));
+        dispatch(addUser(res.data.user));
         const token = res.data.user._id
         localStorage.setItem('authToken', token);
         navigate("/feed")
@@ -34,6 +37,10 @@ const Login = () => {
      } catch (error) {
         console.log(error);
         setError("Credentials are invalid")
+        setShowToast(true)
+        setTimeout(()=>{
+          setShowToast(false)
+        }, 3000)
      }
     }
 
@@ -50,12 +57,25 @@ const Login = () => {
         dispatch(addUser(result.data))
         return navigate("/profile")
       } catch (error) {
-        
+        console.log(error);
+        setError(error.response.data)
+        setToastMessage(error.response.data)
+        setShowToast(true)
+        setTimeout(()=>{
+          setShowToast(false)
+        }, 3000)
       }
     }
 
     return (
         <div className='flex justify-center'>
+            {showToast && (
+                <div className="toast toast-top toast-end">
+                    <div className="alert alert-error">
+                        <span>{toastMessage}</span>
+                    </div>
+                </div>
+            )}
             <div className="card card-compact bg-base-100 w-96 shadow-xl">
                 <div className="card-body">
                     <h2 className="card-title">{isLogin ? "Login": "SignUp"}</h2>

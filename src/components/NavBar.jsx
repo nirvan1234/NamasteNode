@@ -1,20 +1,20 @@
 import axios from 'axios'
-import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router'
 import { removeuser } from '../utils/userSlice'
 
 const NavBar = () => {
-  const user = useSelector(store => store.user)
+  const userData = useSelector(store => store.user)
   const dispatch = useDispatch();
   const navigate = useNavigate()
+
 
   const handleLogout = async () => {
     console.log("clicked")
     try {
       await axios.post("http://localhost:4000/logout", {}, { withCredentials: true })
       dispatch(removeuser())
-      return navigate("/")
+      return navigate("/login")
 
     } catch (error) {
       console.log(error)
@@ -26,16 +26,16 @@ const NavBar = () => {
     <div className="navbar bg-base-100">
       <div className="flex-1">
         <a className="btn btn-ghost text-xl">DevTinder</a>
-      </div>
-      <div className="flex-none gap-2">
+      </div> 
+        <div className="flex-none gap-2">
         <div className="dropdown dropdown-end">
+          {userData && (<p> Welcome {userData?.name}</p>)}
           <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
             <div className="w-10 rounded-full">
               <img
                 alt="Tailwind CSS Navbar component"
                 src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
             </div>
-            {user && (<p> Welcome {user?.user?.name}</p>)}
           </div>
           <ul
             tabIndex={0}
@@ -62,6 +62,7 @@ const NavBar = () => {
           </ul>
         </div>
       </div>
+      
     </div>
   )
 }
